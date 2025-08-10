@@ -1,0 +1,81 @@
+<div class="container">
+  <h2>Sign Up</h2>
+  <form (ngSubmit)="onSubmit()">
+    <!-- Basic Fields -->
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" id="username" [(ngModel)]="user.username" name="username" required class="form-control" />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" [(ngModel)]="user.email" name="email" required class="form-control" />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" [(ngModel)]="user.password" name="password" required class="form-control" />
+    </div>
+
+    <div class="form-group">
+      <label>User Type</label>
+      <div class="radio-group">
+        <label class="radio-label">
+          <input type="radio" [(ngModel)]="user.userType" name="userType" value="consumer" required />
+          Consumer
+        </label>
+        <label class="radio-label">
+          <input type="radio" [(ngModel)]="user.userType" name="userType" value="serviceProvider" required />
+          Service Provider
+        </label>
+      </div>
+    </div>
+
+    <!-- Extra Fields for Service Provider -->
+    <div *ngIf="user.userType === 'serviceProvider'">
+      <div class="form-group">
+        <label for="companyName">Company Name</label>
+        <input type="text" id="companyName" [(ngModel)]="user.companyName" name="companyName" required class="form-control" />
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address (City)</label>
+        <input type="text" id="address" [(ngModel)]="user.address" name="address" required class="form-control" />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" [(ngModel)]="user.phone" name="phone" pattern="[0-9]{10}" required class="form-control" />
+        <small>Must be a 10-digit number</small>
+      </div>
+
+      <div class="form-group">
+        <label for="companyImage">Company Image (Optional)</label>
+        <input type="file" id="companyImage" (change)="onFileSelected($event)" class="form-control" />
+      </div>
+    </div>
+
+    <!-- Extra Fields for Consumer -->
+    <div *ngIf="user.userType === 'consumer'">
+      <div class="form-group">
+        <label for="address">Address (City)</label>
+        <input type="text" id="address" [(ngModel)]="user.address" name="address" required class="form-control" />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" [(ngModel)]="user.phone" name="phone" pattern="[0-9]{10}" required class="form-control" />
+        <small>Must be a 10-digit number</small>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="!formValid()">Sign Up</button>
+  </form>
+
+  <p style="text-align: center; margin-top: 15px;">
+    Already have an account? <a routerLink="/login">Login here</a>
+  </p>
+
+  <p *ngIf="message" class="message">{{ message }}</p>
+  <p *ngIf="error" class="error">{{ error }}</p>
+</div>

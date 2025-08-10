@@ -1,0 +1,180 @@
+<!-- Header Part -->
+<div class="header">
+  <div class="header-left">
+    <div class="avatar">{{ getInitial() }}</div>
+    <div class="username">{{ username }}</div>
+  </div>
+  <div class="header-right">
+    <button (click)="viewProfile()" class="header-button">View Profile</button>
+    <button (click)="addService()" class="header-button">Add Service</button>
+    <button (click)="acceptRequests()" class="header-button">Accept Requests</button>
+    <button (click)="logout()" class="logout-button">Logout</button>
+  </div>
+</div>
+
+<!-- Conditional Display -->
+<div *ngIf="viewProfilePage; else editServiceOrOther">
+  <!-- View Profile Page -->
+  <div class="profile-container">
+    <h2>View Profile</h2>
+    <form #profileForm="ngForm">
+      <div class="form-group">
+        <label>Email:</label>
+        <input type="text" [value]="user.email" readonly>
+      </div>
+      <div class="form-group">
+        <label>Name:</label>
+        <input type="text" [value]="user.username" readonly>
+      </div>
+      <div class="form-group">
+        <label>Address:</label>
+        <input type="text" [(ngModel)]="user.address" name="address" [readonly]="!editable" required>
+      </div>
+      <div class="form-group">
+        <label>Phone:</label>
+        <input type="text" [(ngModel)]="user.phone" name="phone" [readonly]="!editable" pattern="[0-9]{10}" required>
+      </div>
+      <div class="form-group" *ngIf="user.companyName">
+        <label>Company Name:</label>
+        <input type="text" [(ngModel)]="user.companyName" name="companyName" [readonly]="!editable">
+      </div>
+      <div class="button-group">
+        <button type="button" (click)="editable = true" *ngIf="!editable" class="edit-button">Edit</button>
+        <button type="button" (click)="saveProfile()" *ngIf="editable" class="save-button">Save</button>
+        <button type="button" (click)="resetProfile()" *ngIf="editable" class="reset-button">Reset</button>
+        <button type="button" (click)="backToHome()" class="back-button">Back</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<ng-template #editServiceOrOther>
+  <div *ngIf="editServicePage; else serviceOrDashboard">
+    <!-- Edit Service Page -->
+    <div class="service-container">
+      <h2>Edit Service</h2>
+      <form #editServiceForm="ngForm" (ngSubmit)="saveEditedService()">
+        <div class="form-group">
+          <label>Service Name:</label>
+          <input type="text" [(ngModel)]="selectedService.serviceName" name="serviceName" readonly>
+        </div>
+        <div class="form-group">
+          <label>Rate per Hour ($):</label>
+          <input type="number" [(ngModel)]="selectedService.ratePerHour" name="ratePerHour" min="0" step="0.01" required>
+        </div>
+        <div class="form-group">
+          <label>Service Image:</label>
+          <img [src]="getImageUrl(selectedService.serviceImage)" alt="{{ selectedService.serviceName }}" class="service-image">
+          <input type="file" disabled>
+        </div>
+        <div class="button-group">
+          <button type="submit" [disabled]="!editServiceForm.valid" class="save-button">Save</button>
+          <button type="button" (click)="resetEditServiceForm()" class="reset-button">Reset</button>
+          <button type="button" (click)="backToHome()" class="back-button">Back</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <ng-template #serviceOrDashboard>
+    <div *ngIf="addServicePage; else acceptOrDashboard">
+      <!-- Add Service Page -->
+      <div class="service-container">
+        <h2>Add New Service</h2>
+        <form #serviceForm="ngForm" (ngSubmit)="saveService()">
+          <div class="form-group">
+            <label>Service Name:</label>
+            <input type="text" [(ngModel)]="newService.serviceName" name="serviceName" required>
+          </div>
+          <div class="form-group">
+            <label>Rate per Hour ($):</label>
+            <input type="number" [(ngModel)]="newService.ratePerHour" name="ratePerHour" min="0" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label>Service Image:</label>
+            <input type="file" (change)="onFileSelected($event)" name="serviceImage" accept="image/*" required>
+          </div>
+          <div class="button-group">
+            <button type="submit" [disabled]="!isAddServiceFormValid()" class="save-button">Save Service</button>
+            <button type="button" (click)="resetServiceForm()" class="reset-button">Reset</button>
+            <button type="button" (click)="backToHome()" class="back-button">Back</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <ng-template #acceptOrDashboard>
+      <div *ngIf="acceptRequestsPage; else dashboardPage">
+        <!-- Accept Requests Page -->
+        <div class="requests-container">
+          <h2>Service Requests</h2>
+          <table class="requests-table">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Service Name</th>
+                <th>Booking Date</th>
+                <th>Total Price</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let booking of bookings">
+                <td>{{ booking.customerName }}</td>
+                <td>{{ booking.service?.serviceName || 'N/A' }}</td>
+                <td>{{ booking.bookingDate | date: 'mediumDate' }}</td>
+                <td>₹{{ booking.totalPrice.toFixed(2) }}</td>
+                <td>{{ booking.status }}</td>
+                <td>
+                  <button *ngIf="booking.status === 'Paid'" 
+                          (click)="acceptBooking(booking._id)" 
+                          class="accept-button">
+                    Accept Booking
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <button (click)="backToHome()" class="back-button">Back</button>
+        </div>
+      </div>
+
+      <!-- Admin Dashboard Page -->
+      <ng-template #dashboardPage>
+        <div class="dashboard-container">
+          <h1>Welcome Admin</h1>
+          <div class="center-table">
+            <h2>Your Services</h2>
+            <table class="services-table">
+              <thead>
+                <tr>
+                  <th>Service Name</th>
+                  <th>Rate per Hour ($)</th>
+                  <th>Image</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let service of services">
+                  <td>{{ service.serviceName }}</td>
+                  <td>{{ service.ratePerHour }}</td>
+                  <td>
+                    <img [src]="getImageUrl(service.serviceImage)" alt="{{ service.serviceName }}" class="service-image">
+                  </td>
+                  <td>
+                    <button (click)="editService(service)" class="edit-button">Edit</button>
+                    <button (click)="deleteService(service._id)" class="delete-button">Delete</button>
+                  </td>
+                </tr>
+                <tr *ngIf="services.length === 0">
+                  <td colspan="4" style="text-align: center;">No services added yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </ng-template>
+    </ng-template>
+  </ng-template>
+</ng-template>

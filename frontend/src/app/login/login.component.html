@@ -1,0 +1,40 @@
+<div class="container">
+    <h2>Login</h2>
+    <form (ngSubmit)="onLogin()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          [(ngModel)]="credentials.email"
+          name="email"
+          required
+          class="form-control"
+        />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          [(ngModel)]="credentials.password"
+          name="password"
+          required
+          class="form-control"
+        />
+      </div>
+      <button type="submit" class="btn btn-primary" [disabled]="!credentials.email || !credentials.password">
+        Login
+      </button>
+    </form>
+
+    <p style="text-align: center; margin-top: 15px;">
+        Don't have an account?
+        <a routerLink="/">Sign up here</a>
+      </p>
+
+      
+    <p *ngIf="message" class="message">{{ message }}</p>
+    <p *ngIf="error" class="error">{{ error }}</p>
+  </div>
+  

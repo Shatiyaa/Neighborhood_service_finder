@@ -1,0 +1,112 @@
+.payment-container {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.payment-details {
+  margin-top: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  resize: vertical;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.pay-button, .back-button, .receipt-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.pay-button {
+  background-color: #28a745;
+  color: white;
+}
+
+.back-button {
+  background-color: #6c757d;
+  color: white;
+}
+
+.receipt-button {
+  background-color: #007bff;
+  color: white;
+}
+
+.receipt-button:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
+.pay-button:hover {
+  background-color: #218838;
+}
+
+.back-button:hover {
+  background-color: #5a6268;
+}
+
+.receipt-button:not(:disabled):hover {
+  background-color: #0056b3;
+}
+
+#receipt {
+  width: 300px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #ccc;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin: 20px auto;
+  font-size: 14px;
+}
+
+#receipt h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+#receipt h4 {
+  margin: 10px 0 5px;
+  font-size: 16px;
+}
+
+#receipt p {
+  margin: 5px 0;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}

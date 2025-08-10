@@ -1,0 +1,140 @@
+<!-- Header Part -->
+<div class="customer-navbar">
+  <div class="profile-group">
+    <div class="profile">
+      {{ getInitial() }}
+    </div>
+    <div class="username">{{ username }}</div>
+  </div>
+  <div class="button-group">
+    <button class="view-profile-button" (click)="viewProfile()">View Profile</button>
+    <button class="view-bookings-button" (click)="viewBookings()">View Bookings</button>
+    <button class="logout-button" (click)="logout()">Logout</button>
+  </div>
+</div>
+
+<!-- Body Part -->
+<div class="customer-content">
+  <!-- Conditional Display -->
+  <div *ngIf="viewProfilePage; else bookingsOrServices">
+    <!-- View Profile Page -->
+    <div class="profile-container">
+      <h2>View Profile</h2>
+
+      <form #profileForm="ngForm">
+        <div class="form-group">
+          <label>Email:</label>
+          <input type="text" [value]="user.email" readonly>
+        </div>
+
+        <div class="form-group">
+          <label>Name:</label>
+          <input type="text" [value]="user.username" readonly>
+        </div>
+
+        <div class="form-group">
+          <label>Address:</label>
+          <input type="text" [(ngModel)]="user.address" name="address" [readonly]="!editable" required>
+        </div>
+
+        <div class="form-group">
+          <label>Phone:</label>
+          <input type="text" [(ngModel)]="user.phone" name="phone" [readonly]="!editable" pattern="[0-9]{10}" required>
+        </div>
+
+        <div class="button-group">
+          <button type="button" (click)="editable = true" *ngIf="!editable" class="edit-button">Edit</button>
+          <button type="button" (click)="saveProfile()" *ngIf="editable" class="save-button">Save</button>
+          <button type="button" (click)="resetProfile()" *ngIf="editable" class="reset-button">Reset</button>
+          <button type="button" (click)="backToHome()" class="back-button">Back</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bookings or Services -->
+  <ng-template #bookingsOrServices>
+    <div *ngIf="viewBookingsPage; else serviceList">
+      <!-- View Bookings Page -->
+      <div class="bookings-container">
+        <h2>Your Bookings</h2>
+        <table class="booking-table">
+          <thead>
+            <tr>
+              <th>Service Name</th>
+              <th>Company Name</th>
+              <th>Booking Date</th>
+              <th>Booking Time</th>
+              <th>Address</th>
+              <th>Total Price</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let booking of bookings">
+              <td>{{ booking.service?.serviceName || 'N/A' }}</td>
+              <td>{{ booking.service?.companyName || 'N/A' }}</td>
+              <td>{{ booking.bookingDate | date: 'mediumDate' }}</td>
+              <td>{{ booking.bookingTime }}</td>
+              <td>{{ booking.address }}</td>
+              <td>₹{{ booking.totalPrice.toFixed(2) }}</td>
+              <td>{{ booking.status }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="button-group">
+          <button type="button" (click)="backToHome()" class="back-button">Back</button>
+        </div>
+      </div>
+    </div>
+
+<!-- Service List -->
+<ng-template #serviceList>
+  <h1>Explore available services below:</h1>
+
+  <!-- Search Box -->
+  <div class="search-container">
+    <input
+      type="text"
+      [(ngModel)]="searchLocation"
+      placeholder="Search by location (e.g., Madurai)"
+      (input)="filterServices()"
+      class="search-input"
+    />
+  </div>
+
+  <table class="service-table">
+    <thead>
+      <tr>
+        <th>Image</th> <!-- New column for Image -->
+        <th>Company Name</th>
+        <th>Location</th>
+        <th>Service</th>
+        <th>Rate per Hour</th> <!-- New column for Rate per Hour -->
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let service of filteredServices">
+        <td>
+          <img
+            [src]="getImageUrl(service.serviceImage)"
+            alt="{{ service.serviceName }}"
+            class="service-image"
+            *ngIf="service.serviceImage"
+          />
+          <span *ngIf="!service.serviceImage">No Image</span>
+        </td>
+        <td>{{ service.createdBy?.companyName || 'N/A' }}</td>
+        <td>{{ service.createdBy?.address || 'N/A' }}</td>
+        <td>{{ service.serviceName }}</td>
+        <td>₹{{ service.ratePerHour.toFixed(2) }}</td>
+        <td>
+          <button (click)="bookService(service._id)">Book</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  </ng-template>
+  </ng-template>
+</div>

@@ -1,0 +1,48 @@
+<div class="payment-container">
+  <div *ngIf="!paymentCompleted">
+    <h2>Payment</h2>
+    <form (ngSubmit)="submitPayment()">
+      <div class="form-group">
+        <label for="address">Delivery Address:</label>
+        <input type="text" id="address" [(ngModel)]="address" name="address" required />
+      </div>
+      <div>
+        <label>Total Price:</label>
+        <span>₹{{ totalPrice.toFixed(2) }}</span>
+      </div>
+      <div class="button-group">
+        <button type="submit">Confirm Payment</button>
+        <button type="button" (click)="back()">Back</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Receipt Preview (Hidden until payment is completed) -->
+  <div *ngIf="paymentCompleted">
+    <h2>Payment Successful!</h2>
+    <button (click)="generateReceipt()">Generate Receipt Image</button>
+
+    <!-- Receipt Container for Image Generation -->
+    <div id="receipt" style="width: 300px; padding: 20px; background: white; border: 1px solid #ccc; font-family: Arial;">
+      <h3 style="text-align: center;">Service Booking Receipt</h3>
+      <!-- Service Image -->
+      <div style="text-align: center; margin-bottom: 10px;">
+        <img [src]="bookingPayload.imageUrl" alt="Service Image" style="max-width: 100%; height: auto; max-height: 150px;" />
+      </div>
+      <p><strong>Booking ID:</strong> {{ bookingId }}</p>
+      <p><strong>Payment Date:</strong> {{ paymentDate }}</p>
+      <h4>Service Details</h4>
+      <p><strong>Service:</strong> {{ bookingPayload.serviceName }}</p>
+      <p><strong>Company:</strong> {{ bookingPayload.companyName }}</p>
+      <p><strong>Booking Date:</strong> {{ bookingPayload.bookingDate | date }}</p>
+      <p><strong>Booking Time:</strong> {{ bookingPayload.bookingTime }}</p>
+      <p><strong>Total Amount:</strong> ₹{{ totalPrice.toFixed(2) }}</p>
+      <h4>Customer Details</h4>
+      <p><strong>Name:</strong> {{ bookingPayload.customerName }}</p>
+      <p><strong>Email:</strong> {{ bookingPayload.email }}</p>
+      <p><strong>Phone:</strong> {{ bookingPayload.phone }}</p>
+      <p><strong>Address:</strong> {{ address }}</p>
+      <p><strong>Location:</strong> {{ bookingPayload.location }}</p>
+    </div>
+  </div>
+</div>
